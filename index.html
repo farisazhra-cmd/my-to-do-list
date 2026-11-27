@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="My To Do List: pengingat tugas dan self-reward untuk mahasiswa.">
+<meta name="theme-color" content="#14213D">
+<title>My To Do List</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%2314213D'/%3E%3Cpath d='M28 52l16 16 30-34' fill='none' stroke='%23FBF7EC' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1 class="brand">My To Do List</h1>
+      <p class="date" id="todayLabel"></p>
+    </div>
+    <div class="top-actions">
+      <span class="chip streak" id="streakChip" title="Hari berturut-turut semua tugas selesai">🔥 0 hari</span>
+      <button class="icon-btn" id="notifBtn" type="button" aria-label="Aktifkan notifikasi" title="Aktifkan notifikasi">🔔</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="hero-hi" id="greeting"></p>
+      <h2 class="hero-title" id="heroTitle"><span id="doneCount">0</span> dari <span id="totalCount">0</span> tugas hari ini selesai</h2>
+      <progress id="bar" class="bar" max="100" value="0" aria-label="Progres tugas hari ini"></progress>
+      <p class="hero-note" id="heroNote"></p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Filter tugas">
+      <button class="tab is-active" role="tab" type="button" data-tab="today" aria-selected="true">Hari ini</button>
+      <button class="tab" role="tab" type="button" data-tab="upcoming" aria-selected="false">Mendatang</button>
+      <button class="tab" role="tab" type="button" data-tab="done" aria-selected="false">Selesai</button>
+    </div>
+
+    <ul class="list" id="list" aria-live="polite"></ul>
+    <p class="empty" id="empty" hidden></p>
+  </main>
+
+  <footer class="foot">Data tersimpan di perangkatmu. Tetap buka tab ini agar alarm berbunyi.</footer>
+</div>
+
+<button class="fab" id="addBtn" type="button"><span aria-hidden="true">＋</span> Tambah tugas</button>
+
+<dialog id="addDialog" aria-labelledby="addTitle">
+  <form id="addForm" class="form" novalidate>
+    <h2 id="addTitle">Tugas baru</h2>
+    <label for="fTitle">Nama tugas</label>
+    <input id="fTitle" name="title" type="text" maxlength="80" required autocomplete="off" placeholder="Misal: Kumpul makalah Statistika">
+    <div class="row">
+      <div>
+        <label for="fDate">Tanggal</label>
+        <input id="fDate" name="date" type="date" required>
+      </div>
+      <div>
+        <label for="fTime">Jam alarm</label>
+        <input id="fTime" name="time" type="time">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="fPrio">Prioritas</label>
+        <select id="fPrio" name="prio">
+          <option value="high">Penting</option>
+          <option value="mid" selected>Biasa</option>
+          <option value="low">Santai</option>
+        </select>
+      </div>
+      <div>
+        <label for="fRemind">Ingatkan</label>
+        <select id="fRemind" name="remind">
+          <option value="0">Tepat waktu</option>
+          <option value="10" selected>10 menit sebelum</option>
+          <option value="30">30 menit sebelum</option>
+          <option value="60">1 jam sebelum</option>
+        </select>
+      </div>
+    </div>
+    <p class="form-error" id="formError" role="alert" hidden></p>
+    <div class="actions">
+      <button class="btn ghost" type="button" id="cancelAdd">Batal</button>
+      <button class="btn" type="submit">Simpan tugas</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="rewardDialog" aria-labelledby="rewardTitle">
+  <div class="reward">
+    <p class="reward-emoji" aria-hidden="true">🎉</p>
+    <h2 id="rewardTitle">Semua tugas hari ini beres!</h2>
+    <blockquote class="quote" id="rewardQuote"></blockquote>
+    <p class="reward-label">Self-reward kamu hari ini</p>
+    <p class="reward-gift" id="rewardGift"></p>
+    <button class="btn" type="button" id="closeReward">Terima hadiahnya</button>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
